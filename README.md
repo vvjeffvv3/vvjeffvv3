@@ -10,14 +10,14 @@
 
 ### Featured Projects
 
-#### 1. Real-Time E-Commerce Recommendation, Conversational AI & MLOps Platform
+#### 1. Real-Time E-Commerce Recommendation, Multimodal AI Chatbot & MLOps Platform
 * **Repository:** [`encore-ai-campus/MLO01-FINAL-5TEAM`](https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM) · **핵심 코드:** [`data-pipeline/` (`dev`)](https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/tree/dev/data-pipeline)
-* **Role:** **Data Pipeline 전담** · **중반 이후 Backend 개발 병행 & Backend CODEOWNER** *(PR 60+건 병합)*
-* **Architecture:** `Web/Replay → Kafka → [Live Direct Decision (Kafka Tx) & Spark Streaming] → Redis & Delta Lake (History / Rejected)` + PostgreSQL Catalog + Conversational AI Serving + Airflow / MLflow
+* **Role:** **Data Pipeline 전담** · **중반 이후 Backend/AI 서빙 개발 병행 & Backend CODEOWNER** *(PR 75건 병합)*
+* **Architecture:** `Web/Replay → Kafka → [Live Direct Decision (Kafka Tx) & Spark Streaming] → Redis & Delta Lake (History / Rejected)` + PostgreSQL(`pgvector`) + BGE-M3/SigLIP AI Shopping Assistant + Airflow / MLflow
 * **Key Engineering:**
-  * **실시간 스트리밍 & Spark 내부 최적화:** 실시간 경로를 `Kafka 직접 판정(read_committed + 소유자 선출)`으로 분리하고, Spark RocksDB 변경 로그 생성 시 RustFS `ListObjectsV2` 340초 지연을 `BoundedCheckpoint`로 최적화
-  * **대화형 상품 추천 & 가드레일:** 이름 벡터·추천 모델 재사용, 서버 숫자 치환·연락처 마스킹·Redis 30분 워커 간 상태 공유 구현 (**추천 API 테스트 303건 통과, 해석 지연 시 3.047초 폴백**)
-  * **데이터 계약 & 백엔드:** 전 구간 공통 `event_schema` · `Delta rejected` 격리 · Soda 품질 계약 · 학습/평가 입력 분리 및 토스 테스트 결제·쿠폰 72시간 플로우 구현
+  * **파이프라인 성능 최적화:** Spark 교차 키 불필요 상태 조회 제거(**Kafka→Redis p95 3.10s→2.09s, 2.5초 내 98.7%**), 480만 행 Delta MERGE 범위 축소(**75.8s→19.3s, 74.5%↓**), 긴 재생 처리량 **172→432건/초**, Spark RocksDB RustFS 340초 지연 `BoundedCheckpoint` 해결 및 실시간 `Kafka 직접 판정(read_committed)` 분리
+  * **멀티모달 AI 쇼핑 도우미(챗봇 & 사진 유사도 검색):** **BGE-M3 명칭 벡터**(`pgvector`, 상품 200,458개·속성 1,068,824행 0오차) + **SigLIP 768차원 사진 유사도 검색**(색상·예산 후속 필터, 원본 사진 미저장), 서버 숫자 치환·PII 마스킹·3.047초 폴백(**API 테스트 303건 통과**)
+  * **백엔드·서빙 최적화:** Redis 왕복 4→2회 통합으로 **상세 추천 p95 51.7ms→25.3ms(51%↓)**, 동시 노출 503 방지, 토스 테스트 결제·쿠폰 72시간·상품 사진 2,000종 WebP 리뉴얼 구현
 
 #### 2. Playdata Metaverse Series (Vanilla → Pepero Day → Christmas) & CDC Pipeline
 * **Series Repositories:**
