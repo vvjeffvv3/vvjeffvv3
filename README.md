@@ -25,7 +25,7 @@
   * **Pepero Day Event:** [`encore-ai-campus/mlo-01-p4-team2`](https://github.com/encore-ai-campus/mlo-01-p4-team2) — 빼빼로데이 이벤트 맵 · 타겟 광고 & Outbox CDC 파이프라인
   * **Pepero Day Ops Dashboard:** [`playdatametaverse/playdatametaverse-dashboard`](https://github.com/playdatametaverse/playdatametaverse-dashboard) — 이벤트용 매니저 계정 발급 및 미션·보상 관리 대시보드
   * **Christmas Event:** [`playdatametaverse/playdatametaverse-christmas`](https://github.com/playdatametaverse/playdatametaverse-christmas) — 크리스마스 시즌 이벤트 맵 확장 및 운영
-  * **Portfolio Showcase:** [`vvjeffvv3/metaverse-for-portfolio`](https://github.com/vvjeffvv3/metaverse-for-portfolio)
+  * **Portfolio Showcase:** [`vvjeffvv3/metaverse-for-portfolio`](https://github.com/vvjeffvv3/metaverse-for-portfolio) · **엔코아 공식 블로그 소개:** [Playdata 네이버 블로그](https://blog.naver.com/encore_playdata/224507002013)
 * **Role:** **3개 시즌 전체 맵·UI 100% 전담** · Outbox/CDC 데이터 파이프라인 · 이벤트 백엔드/운영 대시보드 구축
 * **Architecture:** `PostgreSQL/MySQL Transactional Outbox → Debezium CDC → Kafka → Spark → Delta Lake (Bronze / Silver / Gold)` + Django / WebSocket
 * **Verified Impact:**
