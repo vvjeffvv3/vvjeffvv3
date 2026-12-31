@@ -2,20 +2,22 @@
 
 신뢰할 수 있는 **데이터 파이프라인(Streaming · CDC · Lakehouse)**을 설계하고, 이를 **백엔드·프론트엔드 UI·AI/ML 시스템**까지 엔드투엔드로 연결해 실제 운영 환경에 올리는 엔지니어입니다.
 
+> **Web Portfolio (Interactive & PDF Print):** [**https://vvjeffvv3.github.io**](https://vvjeffvv3.github.io)
+
 단순히 동작하는 프로토타입에 그치지 않고, **스키마 계약(Data Contract) · 멱등성/중복 제거 · 장애 복구 및 정합성 검증**을 통해 운영 중 문제가 재발하지 않는 구조를 만드는 데 집중합니다.
 
 ---
 
 ### Featured Projects
 
-#### 1. Real-Time E-Commerce Recommendation & MLOps Platform
+#### 1. Real-Time E-Commerce Recommendation, Conversational AI & MLOps Platform
 * **Repository:** [`encore-ai-campus/MLO01-FINAL-5TEAM`](https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM) · **핵심 코드:** [`data-pipeline/` (`dev`)](https://github.com/encore-ai-campus/MLO01-FINAL-5TEAM/tree/dev/data-pipeline)
 * **Role:** **Data Pipeline 전담** · **중반 이후 Backend 개발 병행 & Backend CODEOWNER** *(PR 60+건 병합)*
-* **Architecture:** `Parquet Replay → Kafka → Spark Structured Streaming → Redis (Real-time Feature) & Delta Lake (History / Rejected)` + PostgreSQL Point-in-Time Catalog + Airflow / MLflow
+* **Architecture:** `Web/Replay → Kafka → [Live Direct Decision (Kafka Tx) & Spark Streaming] → Redis & Delta Lake (History / Rejected)` + PostgreSQL Catalog + Conversational AI Serving + Airflow / MLflow
 * **Key Engineering:**
-  * 실시간 추천·전환율 파이프라인 전체 설계 및 구현: CSV/Parquet/Kafka/Spark 전 구간 공통 이벤트 스키마(`event_schema`) 통합 및 결함 데이터 격리(`Delta rejected`)
-  * Kafka 파티션 이벤트 타임 기반 지연 도착(late-arrival) 처리, 중복 제거, 백필/장애 복구 및 **Soda 데이터 품질 계약** 구축
-  * 정합성·지연·장애 시나리오 자동 검증 스크립트와 로컬 파이프라인 모니터링 대시보드 구현, 프로젝트 중반부터 백엔드 기능 개발 및 코드 리뷰 주도
+  * **실시간 스트리밍 & Spark 내부 최적화:** 실시간 경로를 `Kafka 직접 판정(read_committed + 소유자 선출)`으로 분리하고, Spark RocksDB 변경 로그 생성 시 RustFS `ListObjectsV2` 340초 지연을 `BoundedCheckpoint`로 최적화
+  * **대화형 상품 추천 & 가드레일:** 이름 벡터·추천 모델 재사용, 서버 숫자 치환·연락처 마스킹·Redis 30분 워커 간 상태 공유 구현 (**추천 API 테스트 303건 통과, 해석 지연 시 3.047초 폴백**)
+  * **데이터 계약 & 백엔드:** 전 구간 공통 `event_schema` · `Delta rejected` 격리 · Soda 품질 계약 · 학습/평가 입력 분리 및 토스 테스트 결제·쿠폰 72시간 플로우 구현
 
 #### 2. Playdata Metaverse Series (Vanilla → Pepero Day → Christmas) & CDC Pipeline
 * **Series Repositories:**
@@ -28,7 +30,7 @@
 * **Architecture:** `PostgreSQL/MySQL Transactional Outbox → Debezium CDC → Kafka → Spark → Delta Lake (Bronze / Silver / Gold)` + Django / WebSocket
 * **Verified Impact:**
   * Outbox–Kafka 시간창 정합성 검증: **54,713건 0손실 · 0중복**, 장애 복구 테스트 **715,498건 16초 내 무손실 복구**
-  * 실제 라이브 이벤트(70~120명 동시 접속) 운영 및 리소스 최적화: 초기 로딩 **23.4s (51.6MB) → 6.6s (11.4MB, WebP)** 단축
+  * 실제 라이브 이벤트(70~120명 동시 접속) 운영 및 리소스 최적화: 초기 로딩 **23.4s (51.6MB) → 6.6s (11.4MB, WebP)** 단축, 20유저 이동 P95 **2,197ms → 7ms**
 
 #### 3. Kakao AI TOP 100 — Function Calling AI Agent
 * **Repository:** [`vvjeffvv3/kakao-ai-top100`](https://github.com/vvjeffvv3/kakao-ai-top100)
@@ -50,7 +52,7 @@
 | :--- | :--- |
 | **Data Engineering** | `Apache Kafka` · `Apache Spark` · `Delta Lake` · `Debezium (CDC)` · `Apache Airflow` · `Soda` · `Parquet` |
 | **Backend & Product** | `Python` · `Django` · `PostgreSQL` · `MySQL` · `Redis` · `JavaScript/HTML/CSS` · `Docker` · `Kubernetes` · `S3 (RustFS)` |
-| **AI Systems & MLOps** | `MLflow` · `LLM Function Calling (Gemini)` · `AI Agent Guardrails & Test Harness` · `Code Agent Workflows` |
+| **AI Systems & MLOps** | `MLflow` · `Conversational Search & Vector Retrieval` · `LLM Function Calling (Gemini)` · `Guardrails & Test Harness` |
 
 ---
 
